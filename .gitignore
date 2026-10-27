@@ -1,0 +1,28 @@
+# IntelliJ IDEA
+.idea/
+**/.idea/
+*.iml
+
+# Maven
+target/
+**/target/
+*.class
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.swp
+*~
+~$*
+
+# Operating system
+.DS_Store
+Thumbs.db

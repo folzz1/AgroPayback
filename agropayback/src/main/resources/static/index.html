@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#218f46">
+    <meta name="description" content="Калькулятор себестоимости сельскохозяйственных работ и окупаемости техники.">
+    <title>Расчёт окупаемости техники — Своё Фермерство</title>
+    <link rel="stylesheet" href="/css/styles.css?v=8">
+    <link rel="stylesheet" href="/css/wizard.css?v=8">
+    <!-- Versioned module mapping: invalidate cached catalog/search for every importer. -->
+    <script type="importmap">
+        {
+          "imports": {
+            "/js/catalog.js": "/js/catalog.js?v=20261027-2",
+            "/js/search.js": "/js/search.js?v=20261027-2"
+          }
+        }
+    </script>
+    <script type="module" src="/js/main.js?v=20261027-2"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+        <path d="M20.7 3.5C12 2.7 5.2 5.2 3.6 11c-1.4 5.1 1.7 9.2 6.3 9.2 5.8 0 10.9-6.5 10.8-16.7Z"/>
+        <path d="M4.7 19.2c2.6-4.7 6.7-8.2 12.2-10.5"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-6-6 6 6-6 6"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="i-bin" viewBox="0 0 24 24">
+        <path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5"/>
+    </symbol>
+    <symbol id="i-tractor" viewBox="0 0 24 24">
+        <path d="M3 16V9h5l2 4h7l3 3v2h-2m-11 0H5m5 0h4M8 9V5h5v8"/>
+        <circle cx="8" cy="18" r="3"/>
+        <circle cx="17" cy="18" r="2"/>
+    </symbol>
+    <symbol id="i-wheat" viewBox="0 0 24 24">
+        <path d="M12 21V3m0 14c-5 0-7-2-7-5 4 0 7 2 7 5Zm0-5c-5 0-7-2-7-5 4 0 7 2 7 5Zm0-5c0-3 3-5 7-5 0 3-2 5-7 5Zm0 5c0-3 3-5 7-5 0 3-2 5-7 5Zm0 5c0-3 3-5 7-5 0 3-2 5-7 5Z"/>
+    </symbol>
+    <symbol id="i-ruble" viewBox="0 0 24 24">
+        <path d="M8 21V3h7a5 5 0 0 1 0 10H6m1 4h8"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24">
+        <path d="M3 3v18h18M6 16l5-5 4 3 6-7"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 11v6m0-10v.2"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+        <path d="M10.4 4a2 2 0 0 1 3.2 0l8.1 14a1.5 1.5 0 0 1-1.3 2.2H3.6A1.5 1.5 0 0 1 2.3 18l8.1-14ZM12 9v5m0 3v.3"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+    </symbol>
+</svg>
+
+<header class="site-header">
+    <div class="header-inner container">
+        <a class="logo" href="#top" aria-label="Наверх страницы">
+            <span class="brand-symbol"><svg><use href="#i-leaf"/></svg></span>
+            <span class="brand-name">Своё <strong>Фермерство</strong><small>Калькулятор окупаемости техники</small></span>
+        </a>
+
+        <span class="header-tag">Проектный прототип</span>
+    </div>
+</header>
+
+<main id="top">
+    <section class="hero">
+        <div class="hero-art hero-art-one"></div>
+        <div class="hero-art hero-art-two"></div>
+        <div class="container hero-inner">
+            <div class="hero-main">
+                <div class="breadcrumbs">Агросервисы <span>›</span> Финансовое планирование</div>
+                <div class="hero-kicker">
+                    <svg>
+                        <use href="#i-wheat"/>
+                    </svg>
+                    Инструменты для вашего хозяйства
+                </div>
+                <h1>Покупайте технику <span>с расчётом</span></h1>
+                <p>Оцените себестоимость полевых работ и узнайте, когда вложения в сельхозтехнику смогут окупиться.</p>
+                <a href="#calculator" class="hero-link">Перейти к расчёту
+                    <svg>
+                        <use href="#i-arrow"/>
+                    </svg>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="container workspace" id="calculator">
+        <aside class="workspace-nav" aria-label="Этапы калькулятора">
+            <div class="steps-card">
+                <p class="overline">ВАШ РАСЧЁТ</p>
+                <button type="button" class="step-item active" data-step="0"><span>01</span>
+                    <div>Машина<small>Трактор или комбайн</small></div>
+                </button>
+                <button type="button" class="step-item" data-step="1"><span>02</span>
+                    <div>Оборудование<small>Если необходимо</small></div>
+                </button>
+                <button type="button" class="step-item" data-step="2"><span>03</span>
+                    <div>Работы<small>Что и сколько делаем</small></div>
+                </button>
+                <button type="button" class="step-item" data-step="3"><span>04</span>
+                    <div>Экономика<small>Расходы и доходы</small></div>
+                </button>
+                <button type="button" class="step-item" data-step="4"><span>05</span>
+                    <div>Общий обзор<small>Проверка перед расчётом</small></div>
+                </button>
+                <button type="button" class="step-item" data-step="5"><span>06</span>
+                    <div>Результат<small>Окупаемость и график</small></div>
+                </button>
+
+            </div>
+            <div class="tip-card">
+                <svg>
+                    <use href="#i-info"/>
+                </svg>
+                <strong>Как считаем?</strong>
+                <p>Площадь и производительность → рабочие часы → себестоимость → дополнительные доходы или экономия →
+                    окупаемость. Нажмите «Подробнее», чтобы увидеть каждую формулу.</p>
+                <a href="#how-it-works">Подробнее о методике <span>↗</span></a>
+            </div>
+        </aside>
+
+        <div class="workspace-main">
+            <div class="section-intro">
+                <div><span class="eyebrow">КАЛЬКУЛЯТОР ОКУПАЕМОСТИ</span>
+                    <h2>Рассчитайте выгоду покупки</h2>
+                    <p>Заполните данные о технике и работах. Значения из каталога можно уточнять вручную.</p></div>
+                <div class="intro-actions">
+                    <button class="btn btn-muted" type="button" id="reset-calculation">↺ Сбросить всё</button>
+                    <button class="btn btn-muted" type="button" id="load-demo">Пример расчёта</button>
+                </div>
+            </div>
+            <div class="wizard-progress" id="wizard-progress" aria-label="Прогресс заполнения"></div>
+            <div id="global-message" class="message" role="status" hidden></div>
+
+            <section id="equipment-section" class="form-section wizard-screen is-active"
+                     aria-labelledby="equipment-title">
+                <div class="section-heading">
+                    <div class="section-icon">
+                        <svg>
+                            <use href="#i-tractor"/>
+                        </svg>
+                    </div>
+                    <div class="section-title"><span>ШАГ 01</span>
+                        <h3 id="equipment-title">Выберите основную машину</h3>
+                        <p>Трактор или самоходный комбайн: выберите модель и заполните стоимость, ресурс и обслуживание
+                            прямо здесь. Дальше данные можно менять.</p></div>
+                    <div class="section-count" id="assets-count">0</div>
+                </div>
+                <div class="main-kind-grid" id="main-kind-picker"></div>
+                <div id="assets-list" class="item-list"></div>
+            </section>
+
+            <section id="attachments-section" class="form-section wizard-screen" aria-labelledby="attachments-title">
+                <div class="section-heading">
+                    <div class="section-icon">
+                        <svg>
+                            <use href="#i-tractor"/>
+                        </svg>
+                    </div>
+                    <div class="section-title"><span>ШАГ 02</span>
+                        <h3 id="attachments-title">Дополнительное оборудование</h3>
+                        <p>Необязательный этап. Выберите оборудование и сразу укажите его цену, ресурс и обслуживание —
+                            затем сможете скорректировать их в «Экономике».</p></div>
+                    <div class="section-count" id="attachments-count">0</div>
+                </div>
+                <div class="notice optional-help">
+                    <svg>
+                        <use href="#i-info"/>
+                    </svg>
+                    <p id="attachments-help">Для самоходного комбайна отдельное оборудование не обязательно: оно может
+                        быть встроено в комплектацию. Для трактора плуг, сеялку и другие орудия обычно добавляют
+                        здесь.</p></div>
+                <div id="attachments-list" class="item-list"></div>
+                <button type="button" class="btn btn-add" id="add-asset">
+                    <svg>
+                        <use href="#i-plus"/>
+                    </svg>
+                    Добавить орудие или адаптер
+                </button>
+                <button type="button" class="btn btn-ghost" id="skip-attachments">Продолжить без оборудования →</button>
+            </section>
+
+            <section id="operations-section" class="form-section wizard-screen" aria-labelledby="operations-title">
+                <div class="section-heading">
+                    <div class="section-icon">
+                        <svg>
+                            <use href="#i-wheat"/>
+                        </svg>
+                    </div>
+                    <div class="section-title"><span>ШАГ 03</span>
+                        <h3 id="operations-title">Укажите виды работ</h3>
+                        <p>Вспашка, посев, уборка или перевозка — для каждого вида работ своя формула.</p></div>
+                    <div class="section-count" id="operations-count">0</div>
+                </div>
+                <div id="operations-list" class="item-list"></div>
+                <button type="button" class="btn btn-add" id="add-operation">
+                    <svg>
+                        <use href="#i-plus"/>
+                    </svg>
+                    Добавить ещё одну операцию
+                </button>
+            </section>
+
+            <section id="economics-section" class="form-section wizard-screen" aria-labelledby="economics-title">
+                <div class="section-heading">
+                    <div class="section-icon">
+                        <svg>
+                            <use href="#i-ruble"/>
+                        </svg>
+                    </div>
+                    <div class="section-title"><span>ШАГ 04</span>
+                        <h3 id="economics-title">Экономика хозяйства</h3>
+                        <p>Здесь только денежные параметры: расходы по работам, цены техники и сравнение хозяйства до и
+                            после покупки.</p></div>
+                </div>
+                <div class="notice finance-step-note">
+                    <svg>
+                        <use href="#i-info"/>
+                    </svg>
+                    <p><b>Этап только про деньги.</b> Здесь сравнивается одно и то же хозяйство без покупки и с
+                        покупкой. Показатели после покупки — предположения о будущем, а не обещание доходности. Технику
+                        и работы можно изменить на предыдущих шагах.</p></div>
+                <div class="subheading">Доходы и расходы хозяйства</div>
+                <div class="inner-card finance-card">
+                    <div class="finance-scenarios">
+                        <div class="scenario-panel">
+                            <div class="scenario-header"><span class="scenario-dot neutral"></span><strong>Без
+                                покупки</strong><small>Базовый сценарий</small></div>
+                            <div class="fields two-cols" id="comparison-before"></div>
+                        </div>
+                        <div class="scenario-panel scenario-panel-after">
+                            <div class="scenario-header"><span class="scenario-dot green"></span><strong>После
+                                покупки</strong><small>Планируемый сценарий</small></div>
+                            <div class="fields two-cols" id="comparison-after"></div>
+                        </div>
+                    </div>
+                    <div class="finance-bottom">
+                        <div class="fields two-cols" id="comparison-extra"></div>
+                        <div class="notice">
+                            <svg>
+                                <use href="#i-info"/>
+                            </svg>
+                            <p><b>После покупки — это ваш план, а не гарантированный доход.</b> Укажите ожидаемую
+                                выручку за сопоставимый год. В прочие расходы добавляйте только затраты <b>помимо
+                                    рассматриваемой техники</b>: топливо, обслуживание и зарплату из операций
+                                калькулятор уже добавит сам.</p></div>
+                    </div>
+                </div>
+                <details class="finance-editor" open>
+                    <summary>Топливо, зарплата и другие расходы по работам <span>Можно уточнить здесь</span></summary>
+                    <div id="operation-finances" class="item-list"></div>
+                </details>
+                <details class="finance-editor">
+                    <summary>Цена, ТО и срок службы техники <span>Те же значения, что при выборе машины</span></summary>
+                    <div id="asset-finances" class="item-list"></div>
+                </details>
+            </section>
+
+            <section id="review-section" class="form-section wizard-screen" aria-labelledby="review-title">
+                <div class="section-heading">
+                    <div class="section-icon">
+                        <svg>
+                            <use href="#i-check"/>
+                        </svg>
+                    </div>
+                    <div class="section-title"><span>ШАГ 05</span>
+                        <h3 id="review-title">Проверьте весь расчёт</h3>
+                        <p>Собрали ваши ответы на одной странице. Здесь нет скрытых добавлений: если нужно — вернитесь к
+                            любому разделу.</p></div>
+                </div>
+                <div id="review-content" class="review-content"></div>
+                <div class="notice review-hint">
+                    <svg>
+                        <use href="#i-info"/>
+                    </svg>
+                    <p>После проверки нажмите <b>«Рассчитать»</b>. Появятся годовые расходы, себестоимость каждой
+                        работы, срок окупаемости и график.</p></div>
+            </section>
+
+            <section id="results-section" class="form-section results-section wizard-screen"
+                     aria-labelledby="results-title">
+                <div class="section-heading">
+                    <div class="section-icon">
+                        <svg>
+                            <use href="#i-chart"/>
+                        </svg>
+                    </div>
+                    <div class="section-title"><span>ШАГ 06</span>
+                        <h3 id="results-title">Результаты расчёта</h3>
+                        <p>Показатели годовой работы и оценка простой окупаемости.</p></div>
+                </div>
+                <div id="results-content" class="empty-results">
+                    <div class="empty-results-symbol">
+                        <svg>
+                            <use href="#i-chart"/>
+                        </svg>
+                    </div>
+                    <strong>Здесь будет ваша экономика</strong>
+                    <p>Заполните данные и нажмите «Рассчитать окупаемость», чтобы увидеть расходы, срок возврата
+                        инвестиций и график.</p>
+                    <button class="btn btn-primary" type="button" data-action="calculate">Рассчитать окупаемость
+                        <svg>
+                            <use href="#i-arrow"/>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+            <div class="wizard-actions">
+                <button class="btn btn-muted" type="button" id="wizard-back">← Назад</button>
+                <span id="wizard-step-label" class="muted-line">Шаг 1 из 6</span>
+                <button class="btn btn-primary" type="button" id="wizard-next">Продолжить →</button>
+            </div>
+        </div>
+
+        <aside class="summary-sidebar">
+            <div class="summary-card">
+                <div class="summary-card-head">
+                    <div class="summary-icon">
+                        <svg>
+                            <use href="#i-chart"/>
+                        </svg>
+                    </div>
+                    <span>Параметры расчёта</span></div>
+                <div class="summary-stat"><small>Машин и орудий</small><strong id="summary-assets">0</strong></div>
+                <div class="summary-stat"><small>Операций</small><strong id="summary-operations">0</strong></div>
+                <div class="summary-stat"><small>Новые вложения</small><strong id="summary-investment">—</strong></div>
+                <div class="summary-divider"></div>
+                <p class="summary-explainer">Расчёт производится на основе введённых данных. Он не является прогнозом
+                    гарантированной прибыли.</p>
+                <button type="button" class="btn btn-primary btn-block" id="calculate-button" data-action="next-step">
+                    Продолжить
+                    <svg>
+                        <use href="#i-arrow"/>
+                    </svg>
+                </button>
+                <div class="summary-feedback" id="status-hint" aria-live="polite"><span class="status-dot"></span>
+                    Выберите основную машину
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <section class="method-section" id="how-it-works">
+        <div class="container method-inner">
+            <div><span class="eyebrow">ПРОЗРАЧНАЯ МЕТОДИКА</span>
+                <h2>Понятные цифры для решений</h2>
+                <p>Здесь подробно объяснено, что делает калькулятор и почему получается именно такая сумма. Мы не
+                    считаем стоимость покупки дважды и не придумываем неизвестные характеристики.</p></div>
+            <div id="method-details" class="method-details" aria-label="Подробное описание расчёта"></div>
+        </div>
+    </section>
+</main>
+<footer class="site-footer">
+    <div class="container footer-inner"><span>Прототип калькулятора для кейса «Своё Фермерство»</span><span>Независимый учебный интерфейс, не официальный сервис Россельхозбанка</span>
+    </div>
+</footer>
+</body>
+</html>

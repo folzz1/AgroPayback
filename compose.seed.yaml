@@ -1,0 +1,21 @@
+services:
+  seed:
+    image: postgres:17-alpine
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      PGUSER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    depends_on:
+      schema:
+        condition: service_completed_successfully
+    volumes:
+      - ./db/rshb_catalog_data_final.sql:/sql/rshb_catalog_data_final.sql:ro
+    command: ["sh", "-ec", "psql -v ON_ERROR_STOP=1 -f /sql/rshb_catalog_data_final.sql"]
+    restart: "no"
+
+  app:
+    depends_on:
+      seed:
+        condition: service_completed_successfully

@@ -1,0 +1,8 @@
+.git
+.idea
+.vscode
+*.iml
+/target
+/.mvn/wrapper/maven-wrapper.jar
+.env
+*.log
